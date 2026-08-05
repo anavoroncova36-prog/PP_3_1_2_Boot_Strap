@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table border ="1">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    <tr th:each="user : ${users}">
+        <td th:text = "${user.id}">Id</td>
+        <td th:text = "${user.name}">Name</td>
+        <td th:text = "${user.age}">Age</td>
+        <td>
+            <a th:href="@{/users/edit(id=${user.id})}">Edit</a>
+        </td>
+        <td>
+            <form th:action="@{/users/delete}" method="post">
+                <input type="hidden" name="id" th:value="${user.id}">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<a th:href="@{/users/new}">Create new user</a>
+</body>
+</html>
+
