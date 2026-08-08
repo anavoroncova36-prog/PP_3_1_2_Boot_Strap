@@ -35,4 +35,12 @@ public class RoleDaoImpl implements RoleDao{
     public List<Role> getAllRoles() {
         return entityManager.createQuery("SELECT r FROM Role r", Role.class).getResultList();
     }
+
+    @Override
+    public Role findRoleById(Long id) {
+        Role role = (Role)entityManager.createQuery("SELECT r FROM Role r WHERE r.id = :id")
+                .setParameter("id", id)
+                .getSingleResult();
+        return role;
+    }
 }

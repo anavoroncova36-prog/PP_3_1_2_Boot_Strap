@@ -8,6 +8,7 @@ import ru.kata.spring.boot_security.demo.model.User;
 import java.util.List;
 
 @Repository
+
 public class UserDaoImpl implements UserDao {
     @PersistenceContext
     private EntityManager entityManager;
@@ -15,7 +16,8 @@ public class UserDaoImpl implements UserDao {
 
     @Override
     public List<User> getAllUsers() {
-        return entityManager.createQuery("SELECT u FROM User u", User.class).getResultList();
+        return entityManager.createQuery("SELECT DISTINCT u FROM User u JOIN FETCH u.roles", User.class)
+                .getResultList();
 
     }
 
@@ -44,7 +46,7 @@ public class UserDaoImpl implements UserDao {
 
     @Override
     public User findByUsername(String username) {
-        List<User> users = entityManager.createQuery("SELECT u FROM User u WHERE u.username = :username", User.class)
+        List<User> users = entityManager.createQuery("SELECT u FROM User u JOIN FETCH u.roles WHERE u.username=:username", User.class)
                 .setParameter("username", username)
                 .getResultList();
         if (users.isEmpty()) {

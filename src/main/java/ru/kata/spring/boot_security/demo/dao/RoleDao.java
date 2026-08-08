@@ -8,4 +8,5 @@ public interface RoleDao {
     void saveRole (Role role);
     Role findRoleByName(String name);
     List<Role> getAllRoles();
+    Role findRoleById(Long id);
 }

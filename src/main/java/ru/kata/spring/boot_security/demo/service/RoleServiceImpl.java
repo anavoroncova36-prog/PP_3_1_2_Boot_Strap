@@ -35,4 +35,10 @@ public class RoleServiceImpl implements RoleService{
     public List<Role> getAllRoles() {
         return roleDao.getAllRoles();
     }
+
+    @Override
+    @Transactional
+    public Role findRoleById(Long id) {
+        return roleDao.findRoleById(id);
+    }
 }

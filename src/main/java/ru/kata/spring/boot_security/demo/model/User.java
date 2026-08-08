@@ -9,7 +9,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-//import org.jspecify.annotations.Nullable;
 
 
 @Entity
@@ -23,7 +22,7 @@ public class User implements UserDetails{
     @Column(unique = true, nullable = false)
     private String username;
     private String password;
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "users_roles",
             joinColumns = @JoinColumn(name = "user_id"),

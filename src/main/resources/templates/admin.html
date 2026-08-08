@@ -2,14 +2,17 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Admin panel</title>
 </head>
 <body>
+<h2>Admin panel</h2>
 <table border ="1">
     <tr>
         <th>Id</th>
         <th>Name</th>
         <th>Age</th>
+        <th>Username</th>
+        <th>Roles</th>
         <th>Edit</th>
         <th>Delete</th>
     </tr>
@@ -18,18 +21,25 @@
         <td th:text = "${user.id}">Id</td>
         <td th:text = "${user.name}">Name</td>
         <td th:text = "${user.age}">Age</td>
+        <td th:text = "${user.username}">Username</td>
         <td>
-            <a th:href="@{/users/edit(id=${user.id})}">Edit</a>
+            <span th:each="role : ${user.roles}" th:text="${role.name} + ' '"></span>
         </td>
         <td>
-            <form th:action="@{/users/delete}" method="post">
+            <a th:href="@{/admin/edit(id=${user.id})}">Edit</a>
+        </td>
+        <td>
+            <form th:action="@{/admin/delete}" method="post">
                 <input type="hidden" name="id" th:value="${user.id}">
                 <button type="submit">Delete</button>
             </form>
         </td>
     </tr>
 </table>
-<a th:href="@{/users/new}">Create new user</a>
+<a th:href="@{/admin/new}">Create new user</a>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Выйти</button>
+</form>
 </body>
 </html>
 
