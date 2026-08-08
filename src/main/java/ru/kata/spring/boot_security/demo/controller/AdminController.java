@@ -1,6 +1,7 @@
 package ru.kata.spring.boot_security.demo.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -28,18 +29,15 @@ public class AdminController {
 
 
     @GetMapping
-    public String showUsers (Model model) {
+    public String showUsers (@AuthenticationPrincipal User currentUser, Model model) {
         model.addAttribute("users", userService.getAllUsers());
+        model.addAttribute("currentUser", currentUser);
+        model.addAttribute("user", new User());
+        model.addAttribute("roles", roleService.getAllRoles());
         return "admin";
     }
 
 
-    @GetMapping("/new")
-    public String showCreationForm(Model model) {
-        model.addAttribute("user", new User());
-        model.addAttribute("roles", roleService.getAllRoles());
-        return "admin-new";
-    }
 
 
     @PostMapping("/new")
@@ -54,13 +52,7 @@ public class AdminController {
     }
 
 
-    @GetMapping("/edit")
-    public String showEditForm(@RequestParam Long id, Model model) {
-        User user = userService.findUserById(id);
-        model.addAttribute("user", user);
-        model.addAttribute("roles", roleService.getAllRoles());
-        return "admin-edit";
-    }
+
 
 
     @PostMapping("/edit")
