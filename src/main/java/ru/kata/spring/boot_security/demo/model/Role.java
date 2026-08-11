@@ -7,13 +7,14 @@ import java.util.Objects;
 
 @Entity
 public class Role implements GrantedAuthority{
-    public Role() {};
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(unique = true, nullable = false)
     private String name;
 
+    public Role() {};
     public Long getId() {
         return id;
     }
